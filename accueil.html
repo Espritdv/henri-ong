@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONG Développement Citoyen</title>
+<style>
+/* RESET & BODY */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { 
+    font-family: 'Arial', sans-serif; 
+    line-height:1.6; 
+    color:#333; 
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND BLUR */
+body::before {
+    content:'';
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: url('background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    filter: blur(5px);
+    z-index: -1;
+}
+
+/* LINKS */
+a { text-decoration:none; color:inherit; }
+
+/* HEADER */
+header {
+    background: rgba(76,175,80,0.7); /* légèrement transparent */
+    color:white;
+    padding:20px 0;
+    text-align:center;
+    text-shadow: 0 0 5px rgba(0,0,0,0.3);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    backdrop-filter: blur(5px); /* effet flou derrière le header */
+    position: relative;
+    z-index: 1;
+}
+nav ul {
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    margin-top:10px;
+    flex-wrap:wrap;
+}
+nav ul li { margin:0 15px; }
+nav ul li a {
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.3s, color 0.3s;
+    padding: 5px 10px;
+    border-radius: 5px;
+    color:white;
+}
+nav ul li a:hover {
+    animation: bounce 0.4s;
+    color:#ffeb3b;
+}
+@keyframes bounce {
+    0%   { transform: translateY(0); }
+    30%  { transform: translateY(-8px); }
+    50%  { transform: translateY(0); }
+    70%  { transform: translateY(-4px); }
+    100% { transform: translateY(0); }
+}
+
+/* HERO SLIDER */
+.slider {
+    position: relative;
+    overflow: hidden;
+    height: 60vh;
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto; /* centre horizontalement */
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.slides { position: relative; width: 100%; height: 100%; }
+
+.slide {
+    position: absolute;
+    top:0; left:0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background-size:cover;
+    background-position:center;
+    border-radius:10px;
+}
+
+.slide.active { opacity:1; }
+
+.slide div {
+    background: rgba(0,0,0,0.35);
+    padding: 20px;
+    border-radius:10px;
+    max-width: 80%;
+    text-align:center;
+}
+
+.slide h1 { font-size:3rem; text-shadow: 0 0 10px rgba(0,0,0,0.7); color:white; }
+.slide p { font-size:1.2rem; color:white; }
+
+/* SLIDER BUTTONS */
+.prev, .next {
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:2rem;
+    background:rgba(0,0,0,0.4);
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+    border-radius:50%;
+    z-index:10;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+.prev:hover, .next:hover { 
+    background:rgba(0,0,0,0.7);
+    box-shadow: 0 0 10px white;
+}
+.prev { left:10px; }
+.next { right:10px; }
+
+/* DOTS */
+.dots { text-align:center; position:absolute; bottom:15px; width:100%; z-index:10; }
+.dot {
+    height:12px; width:12px; margin:0 5px;
+    display:inline-block; background-color:rgba(255,255,255,0.5);
+    border-radius:50%; cursor:pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+.dot.active { background-color:white; box-shadow: 0 0 8px 2px rgba(255,255,255,0.9); }
+
+/* SECTIONS */
+section { 
+    padding:60px 20px; 
+    max-width:1200px; 
+    margin:40px auto;
+    background: rgba(255,255,255,0.92);
+    border-radius:10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1;
+}
+h2 { 
+    text-align:center; 
+    margin-bottom:40px; 
+    color:#4CAF50; 
+    text-shadow: 0 0 8px rgba(76,175,80,0.6); 
+}
+
+/* PROJETS */
+.projects-container { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+.project-card {
+    background:white; border-radius:10px; width:300px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.2);
+    overflow:hidden; transition: transform 0.3s, box-shadow 0.3s;
+}
+.project-card:hover { transform: translateY(-10px); box-shadow: 0 0 25px rgba(76,175,80,0.6); }
+.project-card img { width:100%; height:180px; object-fit:cover; }
+.project-card div { padding:20px; }
+.project-card h3 { margin-bottom:10px; color:#333; text-shadow: 0 0 5px rgba(76,175,80,0.5); }
+.project-card p { color:#555; font-size:0.95rem; }
+
+/* ACTUALITÉS */
+.news-container { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+.news-card {
+    background:white; padding:20px; border-radius:10px; width:300px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.2); transition: transform 0.3s, box-shadow 0.3s;
+}
+.news-card:hover { transform: translateY(-5px); box-shadow: 0 0 20px rgba(76,175,80,0.5); }
+.news-card h4 { margin-bottom:10px; color:#4CAF50; text-shadow: 0 0 5px rgba(76,175,80,0.5); }
+.news-card p { color:#555; font-size:0.95rem; }
+
+/* CONTACT */
+form { max-width:600px; margin:auto; display:flex; flex-direction:column; }
+form input, form textarea { padding:10px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc; }
+form button {
+    padding:12px; border:none; border-radius:5px; background-color:#4CAF50;
+    color:white; font-weight:bold; cursor:pointer; transition: background 0.3s, box-shadow 0.3s;
+}
+form button:hover { background-color:#45a049; box-shadow: 0 0 15px rgba(76,175,80,0.7); }
+
+/* FOOTER */
+footer { text-align:center; padding:20px; background-color:rgba(0,0,0,0.8); color:white; text-shadow: 0 0 5px rgba(0,0,0,0.6); border-top:2px solid #4CAF50; position: relative; z-index:1; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .projects-container, .news-container { flex-direction:column; align-items:center; }
+    .slide h1 { font-size:2rem; }
+}
+
+/* Fade-in scroll */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>ONG Développement Citoyen</h1>
+    <nav>
+        <ul>
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#projects">Projets</a></li>
+            <li><a href="#news">Actualités</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- SLIDER -->
+<section class="slider" id="home">
+    <div class="slides">
+        <div class="slide active" style="background-image:url('educ.jpg');">
+            <div>
+                <h1>Éducation pour Tous</h1>
+                <p>Construire et rénover des écoles pour un meilleur apprentissage des enfants.</p>
+            </div>
+        </div>
+        <div class="slide" style="background-image:url('san.jpg');">
+            <div>
+                <h1>Santé Communautaire</h1>
+                <p>Organiser des campagnes médicales pour les populations défavorisées.</p>
+            </div>
+        </div>
+        <div class="slide" style="background-image:url('envir.jpg');">
+            <div>
+                <h1>Protection de l'Environnement</h1>
+                <p>Actions de reboisement et sensibilisation écologique dans les villages.</p>
+            </div>
+        </div>
+    </div>
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+    <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+</section>
+
+<section id="about" class="fade-in">
+    <h2>À propos de nous</h2>
+    <p style="text-align:center; max-width:800px; margin:auto;">
+        ONG Développement Citoyen est dédiée à la transformation positive des communautés locales. Nous croyons que chaque individu mérite accès à l’éducation, à la santé et à un environnement sain.
+    </p>
+</section>
+
+<section id="projects" class="fade-in">
+    <h2>Nos Projets</h2>
+    <div class="projects-container">
+        <div class="project-card">
+            <img src="educ.jpg" alt="Éducation">
+            <div>
+                <h3>Éducation</h3>
+                <p>Construction et rénovation d'écoles pour offrir un meilleur cadre d'apprentissage aux enfants.</p>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="san.jpg" alt="Santé">
+            <div>
+                <h3>Santé</h3>
+                <p>Campagnes de sensibilisation et distribution de soins médicaux aux communautés défavorisées.</p>
+            </div>
+        </div>
+        <div class="project-card">
+            <img src="envir.jpg" alt="Environnement">
+            <div>
+                <h3>Environnement</h3>
+                <p>Actions de reboisement et sensibilisation à la protection de l'environnement local.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="news" class="fade-in">
+    <h2>Actualités</h2>
+    <div class="news-container">
+        <div class="news-card">
+            <h4>Journée de Sensibilisation</h4>
+            <p>Le 15 août 2025, nous avons organisé une journée spéciale pour sensibiliser les jeunes à l'importance de l'éducation.</p>
+        </div>
+        <div class="news-card">
+            <h4>Campagne de Santé</h4>
+            <p>Distribution de soins et médicaments aux familles dans les zones rurales du Bénin.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="fade-in">
+    <h2>Contactez-nous</h2>
+    <form>
+        <input type="text" placeholder="Votre nom" required>
+        <input type="email" placeholder="Votre email" required>
+        <textarea placeholder="Votre message" rows="5" required></textarea>
+        <button type="submit">Envoyer</button>
+    </form>
+</section>
+
+<footer>
+    &copy; 2025 ONG Développement Citoyen. Tous droits réservés.
+</footer>
+
+<script>
+// SLIDER
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+let currentIndex = 0;
+function showSlide(index){
+    slides.forEach((slide,i)=>{
+        slide.classList.remove('active');
+        dots[i].classList.remove('active');
+        if(i===index){ slide.classList.add('active'); dots[i].classList.add('active'); }
+    });
+}
+document.querySelector('.next').addEventListener('click',()=>{
+    currentIndex=(currentIndex+1)%slides.length;
+    showSlide(currentIndex);
+});
+document.querySelector('.prev').addEventListener('click',()=>{
+    currentIndex=(currentIndex-1+slides.length)%slides.length;
+    showSlide(currentIndex);
+});
+dots.forEach((dot,i)=>{
+    dot.addEventListener('click',()=>{ currentIndex=i; showSlide(currentIndex); });
+});
+setInterval(()=>{ currentIndex=(currentIndex+1)%slides.length; showSlide(currentIndex); },5000);
+
+// Fade-in scroll
+const faders = document.querySelectorAll('.fade-in');
+window.addEventListener('scroll',()=>{
+    faders.forEach(el=>{
+        const top = el.getBoundingClientRect().top;
+        if(top < window.innerHeight - 50) el.classList.add('visible');
+    });
+});
+</script>
+
+</body>
+</html>
